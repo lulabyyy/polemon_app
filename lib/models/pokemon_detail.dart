@@ -33,8 +33,7 @@ class PokemonDetail {
   double get weightInKg => weight / 10;
 
   /// รายชื่อ Types
-  List<String> get typeNames =>
-      types.map((t) => t.type.name).toList();
+  List<String> get typeNames => types.map((t) => t.type.name).toList();
 
   factory PokemonDetail.fromJson(Map<String, dynamic> json) =>
       _$PokemonDetailFromJson(json);
@@ -136,6 +135,16 @@ class PokemonSprites {
     this.frontShiny,
     this.backShiny,
   });
+
+  /// รวบรวมภาพทั้งหมด (ตัดออกค่า null)
+  List<String> get allSprites {
+    return [
+      frontDefault,
+      backDefault,
+      frontShiny,
+      backShiny,
+    ].where((url) => url != null && url.isNotEmpty).cast<String>().toList();
+  }
 
   factory PokemonSprites.fromJson(Map<String, dynamic> json) =>
       _$PokemonSpritesFromJson(json);

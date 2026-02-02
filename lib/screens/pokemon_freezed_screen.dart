@@ -32,9 +32,8 @@ class _PokemonFreezedScreenState extends State<PokemonFreezedScreen> {
       final list = await _service.getPokemonList(limit: 50);
 
       // แปลงเป็น PokemonFreezed
-      final freezedList = list
-          .map((p) => PokemonFreezed(name: p.name, url: p.url))
-          .toList();
+      final freezedList =
+          list.map((p) => PokemonFreezed(name: p.name, url: p.url)).toList();
 
       // เปลี่ยนเป็น success
       setState(() {
@@ -72,7 +71,6 @@ class _PokemonFreezedScreenState extends State<PokemonFreezedScreen> {
       initial: () => const Center(
         child: Text('กดปุ่ม refresh เพื่อโหลด'),
       ),
-
       loading: () => const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -83,7 +81,6 @@ class _PokemonFreezedScreenState extends State<PokemonFreezedScreen> {
           ],
         ),
       ),
-
       success: (pokemonList) => RefreshIndicator(
         onRefresh: _loadPokemon,
         child: ListView.builder(
@@ -95,7 +92,6 @@ class _PokemonFreezedScreenState extends State<PokemonFreezedScreen> {
           },
         ),
       ),
-
       error: (message) => Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

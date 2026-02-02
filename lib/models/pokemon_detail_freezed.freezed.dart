@@ -1201,12 +1201,13 @@ class __$$PokemonSpritesFreezedImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$PokemonSpritesFreezedImpl implements _PokemonSpritesFreezed {
+class _$PokemonSpritesFreezedImpl extends _PokemonSpritesFreezed {
   const _$PokemonSpritesFreezedImpl(
       {@JsonKey(name: 'front_default') this.frontDefault,
       @JsonKey(name: 'back_default') this.backDefault,
       @JsonKey(name: 'front_shiny') this.frontShiny,
-      @JsonKey(name: 'back_shiny') this.backShiny});
+      @JsonKey(name: 'back_shiny') this.backShiny})
+      : super._();
 
   factory _$PokemonSpritesFreezedImpl.fromJson(Map<String, dynamic> json) =>
       _$$PokemonSpritesFreezedImplFromJson(json);
@@ -1266,13 +1267,14 @@ class _$PokemonSpritesFreezedImpl implements _PokemonSpritesFreezed {
   }
 }
 
-abstract class _PokemonSpritesFreezed implements PokemonSpritesFreezed {
+abstract class _PokemonSpritesFreezed extends PokemonSpritesFreezed {
   const factory _PokemonSpritesFreezed(
           {@JsonKey(name: 'front_default') final String? frontDefault,
           @JsonKey(name: 'back_default') final String? backDefault,
           @JsonKey(name: 'front_shiny') final String? frontShiny,
           @JsonKey(name: 'back_shiny') final String? backShiny}) =
       _$PokemonSpritesFreezedImpl;
+  const _PokemonSpritesFreezed._() : super._();
 
   factory _PokemonSpritesFreezed.fromJson(Map<String, dynamic> json) =
       _$PokemonSpritesFreezedImpl.fromJson;

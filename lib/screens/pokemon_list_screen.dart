@@ -48,10 +48,10 @@ class _PokemonListScreenState extends State<PokemonListScreen> {
 
       if (_useDio) {
         // ใช้ Dio
-        pokemonList = await _dioService.getPokemonList(limit: 50);
+        pokemonList = await _dioService.getPokemonList(limit: 100);
       } else {
         // ใช้ HTTP
-        pokemonList = await _httpService.getPokemonList(limit: 50);
+        pokemonList = await _httpService.getPokemonList(limit: 100);
       }
 
       // หยุดจับเวลา
@@ -107,7 +107,7 @@ class _PokemonListScreenState extends State<PokemonListScreen> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -133,7 +133,7 @@ class _PokemonListScreenState extends State<PokemonListScreen> {
                   });
                   _loadPokemon();
                 },
-                activeColor: Colors.blue,
+                activeThumbColor: Colors.blue,
                 inactiveThumbColor: Colors.red,
               ),
               Text(
@@ -261,7 +261,8 @@ class _PokemonListScreenState extends State<PokemonListScreen> {
               );
             },
             errorBuilder: (context, error, stackTrace) {
-              return const Icon(Icons.catching_pokemon, size: 40, color: Colors.grey);
+              return const Icon(Icons.catching_pokemon,
+                  size: 40, color: Colors.grey);
             },
           ),
         ),

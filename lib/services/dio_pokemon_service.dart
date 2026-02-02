@@ -33,11 +33,13 @@ class DioPokemonService {
           return handler.next(options);
         },
         onResponse: (response, handler) {
-          print('✅ RESPONSE[${response.statusCode}] => ${response.requestOptions.uri}');
+          print(
+              '✅ RESPONSE[${response.statusCode}] => ${response.requestOptions.uri}');
           return handler.next(response);
         },
         onError: (DioException e, handler) {
-          print('❌ ERROR[${e.response?.statusCode}] => ${e.requestOptions.uri}');
+          print(
+              '❌ ERROR[${e.response?.statusCode}] => ${e.requestOptions.uri}');
           print('   Message: ${e.message}');
           return handler.next(e);
         },
@@ -64,10 +66,7 @@ class DioPokemonService {
       // response.data เป็น Map เลย ไม่ต้อง decode
       final List<dynamic> results = response.data['results'];
 
-      return results
-          .map((json) => Pokemon.fromJson(json))
-          .toList();
-
+      return results.map((json) => Pokemon.fromJson(json)).toList();
     } on DioException catch (e) {
       // Dio มี error handling ที่ละเอียดกว่า
       throw _handleError(e);

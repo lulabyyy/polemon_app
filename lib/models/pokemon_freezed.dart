@@ -25,9 +25,14 @@ class PokemonFreezed with _$PokemonFreezed {
     return int.parse(parts[parts.length - 2]);
   }
 
-  /// URL รูปภาพ
+  /// Official artwork (ภาพใหญ่สวยๆ)
   String get imageUrl {
     return 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/$id.png';
+  }
+
+  /// Shiny official artwork (ภาพสีพิเศษ)
+  String get shinyImageUrl {
+    return 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/$id.png';
   }
 
   // ⬇️ Factory สำหรับ JSON

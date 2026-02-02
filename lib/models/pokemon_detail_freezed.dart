@@ -25,8 +25,7 @@ class PokemonDetailFreezed with _$PokemonDetailFreezed {
   double get weightInKg => weight / 10;
 
   /// รายชื่อ Types
-  List<String> get typeNames =>
-      types.map((t) => t.type.name).toList();
+  List<String> get typeNames => types.map((t) => t.type.name).toList();
 
   factory PokemonDetailFreezed.fromJson(Map<String, dynamic> json) =>
       _$PokemonDetailFreezedFromJson(json);
@@ -81,7 +80,7 @@ class StatInfoFreezed with _$StatInfoFreezed {
       _$StatInfoFreezedFromJson(json);
 }
 
-/// Pokemon Sprites
+/// Pokemon Sprites - ภาพหลากหลายรูปแบบ
 @freezed
 class PokemonSpritesFreezed with _$PokemonSpritesFreezed {
   const factory PokemonSpritesFreezed({
@@ -90,6 +89,18 @@ class PokemonSpritesFreezed with _$PokemonSpritesFreezed {
     @JsonKey(name: 'front_shiny') String? frontShiny,
     @JsonKey(name: 'back_shiny') String? backShiny,
   }) = _PokemonSpritesFreezed;
+
+  const PokemonSpritesFreezed._();
+
+  /// รวบรวมภาพทั้งหมด (ตัดออกค่า null)
+  List<String> get allSprites {
+    return [
+      frontDefault,
+      backDefault,
+      frontShiny,
+      backShiny,
+    ].where((url) => url != null && url.isNotEmpty).cast<String>().toList();
+  }
 
   factory PokemonSpritesFreezed.fromJson(Map<String, dynamic> json) =>
       _$PokemonSpritesFreezedFromJson(json);

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/pokemon.dart';
 import '../models/pokemon_detail.dart';
 import '../services/pokemon_service.dart';
+import '../widgets/pokemon_image_selector.dart';
 
 class PokemonDetailScreen extends StatefulWidget {
   final Pokemon pokemon;
@@ -51,24 +52,42 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
   // สีตาม Type
   Color _getTypeColor(String type) {
     switch (type.toLowerCase()) {
-      case 'fire': return Colors.orange;
-      case 'water': return Colors.blue;
-      case 'grass': return Colors.green;
-      case 'electric': return Colors.yellow.shade700;
-      case 'psychic': return Colors.pink;
-      case 'ice': return Colors.cyan;
-      case 'dragon': return Colors.indigo;
-      case 'dark': return Colors.brown;
-      case 'fairy': return Colors.pinkAccent;
-      case 'fighting': return Colors.red.shade900;
-      case 'flying': return Colors.lightBlue;
-      case 'poison': return Colors.purple;
-      case 'ground': return Colors.brown.shade300;
-      case 'rock': return Colors.grey;
-      case 'bug': return Colors.lightGreen;
-      case 'ghost': return Colors.deepPurple;
-      case 'steel': return Colors.blueGrey;
-      default: return Colors.grey;
+      case 'fire':
+        return Colors.orange;
+      case 'water':
+        return Colors.blue;
+      case 'grass':
+        return Colors.green;
+      case 'electric':
+        return Colors.yellow.shade700;
+      case 'psychic':
+        return Colors.pink;
+      case 'ice':
+        return Colors.cyan;
+      case 'dragon':
+        return Colors.indigo;
+      case 'dark':
+        return Colors.brown;
+      case 'fairy':
+        return Colors.pinkAccent;
+      case 'fighting':
+        return Colors.red.shade900;
+      case 'flying':
+        return Colors.lightBlue;
+      case 'poison':
+        return Colors.purple;
+      case 'ground':
+        return Colors.brown.shade300;
+      case 'rock':
+        return Colors.grey;
+      case 'bug':
+        return Colors.lightGreen;
+      case 'ghost':
+        return Colors.deepPurple;
+      case 'steel':
+        return Colors.blueGrey;
+      default:
+        return Colors.grey;
     }
   }
 
@@ -79,7 +98,7 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
         : Colors.red;
 
     return Scaffold(
-      backgroundColor: mainColor.withOpacity(0.8),
+      backgroundColor: mainColor.withValues(alpha: 0.8),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -121,13 +140,16 @@ class _PokemonDetailScreenState extends State<PokemonDetailScreen> {
     return SingleChildScrollView(
       child: Column(
         children: [
-          // รูป Pokemon
+          // รูป Pokemon Image Selector
           Hero(
             tag: 'pokemon-${widget.pokemon.id}',
-            child: Image.network(
-              widget.pokemon.imageUrl,
-              height: 200,
-              fit: BoxFit.contain,
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              child: PokemonImageSelector(
+                officialArtwork: widget.pokemon.imageUrl,
+                allSprites: _detail?.sprites.allSprites ?? [],
+                height: 200,
+              ),
             ),
           ),
 

@@ -43,7 +43,8 @@ class PokemonService {
         // ใช้ fromJson ที่ generate มา - จัดการ nested objects ให้หมด!
         return PokemonDetail.fromJson(data);
       } else {
-        throw Exception('Failed to load Pokemon detail: ${response.statusCode}');
+        throw Exception(
+            'Failed to load Pokemon detail: ${response.statusCode}');
       }
     } catch (e) {
       print('❌ Error: $e');

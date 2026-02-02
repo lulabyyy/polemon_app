@@ -28,7 +28,8 @@ class Pokemon {
 
   /// Factory constructor จาก JSON
   /// _$PokemonFromJson จะถูก generate ในไฟล์ .g.dart
-  factory Pokemon.fromJson(Map<String, dynamic> json) => _$PokemonFromJson(json);
+  factory Pokemon.fromJson(Map<String, dynamic> json) =>
+      _$PokemonFromJson(json);
 
   /// แปลงเป็น JSON
   /// _$PokemonToJson จะถูก generate ในไฟล์ .g.dart
